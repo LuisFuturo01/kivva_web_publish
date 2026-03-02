@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kivva | Sincroniza tu Vida y Trabajo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19; /* Fondo oscuro estilo ciberpunk */
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de cuadrícula tecnológica */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+            animation: gridMove 15s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* Animación flotante principal */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Efecto Neón para botones y bordes */
+        .neon-border {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(6, 182, 212, 0.5);
+        }
+        
+        .neon-glow:hover {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.8), 0 0 45px rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+    </style>
+    <link rel="icon" href="assets/kivva-logo.ico">
+</head>
+<body class="relative selection:bg-cyan-500 selection:text-white">
+
+    <div class="fixed inset-0 z-[-1] bg-grid"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-pulse z-[-1]"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-pulse z-[-1]"></div>
+
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center relative z-10">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded bg-gradient-to-br  flex items-center justify-center font-bold text-xl"><img src="assets/kivva-logo.png" alt="Kivva Logo" class="w-full h-full object-cover"></div>
+            <span class="text-2xl font-extrabold tracking-widest text-white">KIVVA</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-400">
+            <a href="#galeria" class="hover:text-cyan-400 transition-colors">Interfaz</a>
+            <a href="#descargar" class="hover:text-cyan-400 transition-colors">Descargas</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 pt-16 pb-24 flex flex-col lg:flex-row items-center justify-between relative z-10 min-h-[85vh]">
+        <div class="lg:w-1/2 text-center lg:text-left z-10">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-bold mb-6 backdrop-blur-sm">
+                <i class="fas fa-rocket mr-2"></i> Nueva versión disponible
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-black mb-6 leading-tight tracking-tight">
+                Tu ecosistema <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
+                    Productivo.
+                </span>
+            </h1>
+            <p class="text-lg text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Gestiona eventos, colabora en tiempo real con pizarras interactivas y mantén el control con alarmas detalladas. Todo sincronizado en tu cuenta.
+            </p>
+            
+            <div id="descargar" class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                <a href="downloads/kivva.exe" download class="neon-glow flex items-center justify-center gap-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <i class="fab fa-windows text-2xl relative z-10"></i>
+                    <div class="text-left relative z-10">
+                        <span class="block text-[10px] uppercase tracking-wider opacity-80">Descargar para</span>
+                        <span class="block leading-none mt-1">Windows</span>
+                    </div>
+                </a>
+                
+                <a href="downloads/kivva-release.apk" download class="neon-glow flex items-center justify-center gap-3 bg-slate-800/80 backdrop-blur-md border border-slate-600 hover:border-green-400 text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 group">
+                    <i class="fab fa-android text-2xl text-green-400 group-hover:animate-bounce"></i>
+                    <div class="text-left">
+                        <span class="block text-[10px] uppercase tracking-wider opacity-80">Descargar</span>
+                        <span class="block leading-none mt-1 text-green-400">APK Android</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:w-1/2 mt-16 lg:mt-0 floating relative">
+            <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-2xl blur-lg opacity-30"></div>
+            <div class="relative bg-slate-900 rounded-2xl neon-border overflow-hidden aspect-[16/10] flex items-center justify-center">
+                <img src="assets/hero-mockup.png" alt="Kivva Dashboard" class="w-full h-full object-cover text-slate-500 text-center" onerror="this.outerHTML='<div class=\'text-center text-slate-500\'><i class=\'fas fa-laptop-code text-6xl mb-4 text-cyan-500/50\'></i><p>Coloca aquí <b>hero-mockup.png</b></p></div>'">
+            </div>
+        </div>
+    </main>
+
+    <section id="galeria" class="container mx-auto px-6 py-24 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-black mb-4">Diseñado para el <span class="text-purple-400">Rendimiento</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Explora las herramientas integradas que hacen de Kivva el workspace definitivo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="group relative rounded-2xl bg-slate-800/40 border border-slate-700 p-4 hover:border-cyan-500/50 transition-all duration-300">
+                <div class="aspect-[4/3] rounded-xl bg-slate-900 overflow-hidden mb-4 relative">
+                    <div class="absolute inset-0 bg-cyan-500/10 group-hover:bg-transparent transition-colors z-10"></div>
+                    <img src="assets/screen-calendar.png" alt="Calendario Kivva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-slate-600\'><i class=\'far fa-image text-4xl mb-2\'></i><span>screen-calendar.png</span></div>'">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i class="far fa-calendar-alt text-cyan-400"></i> Organización Total</h3>
+                <p class="text-slate-400 text-sm">Visualiza tus tareas, aniversarios y el resumen de tu día desde un calendario dinámico y ordenado.</p>
+            </div>
+
+            <div class="group relative rounded-2xl bg-slate-800/40 border border-slate-700 p-4 hover:border-purple-500/50 transition-all duration-300">
+                <div class="aspect-[4/3] rounded-xl bg-slate-900 overflow-hidden mb-4 relative">
+                    <div class="absolute inset-0 bg-purple-500/10 group-hover:bg-transparent transition-colors z-10"></div>
+                    <img src="assets/screen-workspace.png" alt="Workspace Kivva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-slate-600\'><i class=\'far fa-image text-4xl mb-2\'></i><span>screen-workspace.png</span></div>'">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i class="fas fa-pen-nib text-purple-400"></i> Workspace y Pizarra</h3>
+                <p class="text-slate-400 text-sm">Escribe notas detalladas o cambia al modo pizarra para trazar tus ideas de forma libre e interactiva.</p>
+            </div>
+
+            <div class="group relative rounded-2xl bg-slate-800/40 border border-slate-700 p-4 hover:border-blue-500/50 transition-all duration-300">
+                <div class="aspect-[4/3] rounded-xl bg-slate-900 overflow-hidden mb-4 relative">
+                    <div class="absolute inset-0 bg-blue-500/10 group-hover:bg-transparent transition-colors z-10"></div>
+                    <img src="assets/screen-share.png" alt="Compartir en Kivva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-slate-600\'><i class=\'far fa-image text-4xl mb-2\'></i><span>screen-share.png</span></div>'">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i class="fas fa-users text-blue-400"></i> Trabajo Colaborativo</h3>
+                <p class="text-slate-400 text-sm">Comparte tus espacios de trabajo con otros usuarios logueados. El trabajo en equipo, sin fricciones.</p>
+            </div>
+
+            <div class="group relative rounded-2xl bg-slate-800/40 border border-slate-700 p-4 hover:border-red-500/50 transition-all duration-300">
+                <div class="aspect-[4/3] rounded-xl bg-slate-900 overflow-hidden mb-4 relative">
+                    <div class="absolute inset-0 bg-red-500/10 group-hover:bg-transparent transition-colors z-10"></div>
+                    <img src="assets/screen-alarms.png" alt="Alarmas Kivva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.outerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center text-slate-600\'><i class=\'far fa-image text-4xl mb-2\'></i><span>screen-alarms.png</span></div>'">
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2"><i class="far fa-bell text-red-400"></i> Alarmas Enriquecidas</h3>
+                <p class="text-slate-400 text-sm">Más que un simple sonido. Añade descripciones completas y enlaces a imágenes para tener todo el contexto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800/60 mt-10 relative z-10 bg-[#070b14]">
+        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded bg-cyan-500 flex items-center justify-center font-bold text-xs text-black">K</div>
+                <span class="text-xl font-bold text-slate-200">Kivva App</span>
+            </div>
+            <div class="text-slate-500 text-sm text-center md:text-right">
+                <p>Desarrollado con <i class="fas fa-heart text-red-500/70 mx-1"></i> por <span class="text-cyan-400 font-semibold tracking-wide">Luis Zeballos</span></p>
+                <p class="mt-1 text-xs opacity-60">© 2026 Snowy Systems. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
